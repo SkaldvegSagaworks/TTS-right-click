@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini TTS Reader",
+  "version": "1.2",
+  "description": "Select text, right-click, and read aloud using Gemini 2.5 Flash TTS.",
+  "permissions": ["contextMenus", "storage", "scripting"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

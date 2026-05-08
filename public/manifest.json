@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Enhancer & Gemini TTS",
+  "version": "1.3",
+  "description": "Right click for Gemini TTS and Prompt Enhancer",
+  "permissions": ["contextMenus", "storage", "scripting", "sidePanel"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Open Prompt Enhancer",
+    "default_popup": "index.html"
+  }
+}

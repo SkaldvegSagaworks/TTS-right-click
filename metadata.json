@@ -1,0 +1,6 @@
+{
+  "name": "Prompt Enhancer Widget",
+  "description": "A floating widget app to artistically enhance image and video generation prompts based on predefined style presets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
