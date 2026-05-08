@@ -49,6 +49,8 @@ export default function App() {
   const audioContextRef = useRef<AudioContext | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
 
+  const [apiKey, setApiKey] = useState('');
+
   // Load from localStorage
   useEffect(() => {
     const savedPresets = localStorage.getItem('prompt-enhancer-presets');
@@ -56,6 +58,9 @@ export default function App() {
     
     const savedFavorites = localStorage.getItem('prompt-enhancer-favorites');
     if (savedFavorites) setFavorites(JSON.parse(savedFavorites));
+
+    const savedKey = localStorage.getItem('prompt-enhancer-apikey');
+    if (savedKey) setApiKey(savedKey);
   }, []);
 
   // Save to localStorage
@@ -492,9 +497,10 @@ Return ONLY a valid JSON object with the following keys: "imagePrompt", "videoPr
                     <input 
                       type="password"
                       placeholder="Enter Gemini API Key..."
-                      value={localStorage.getItem('prompt-enhancer-apikey') || ''}
+                      value={apiKey}
                       onChange={(e) => {
                         const val = e.target.value;
+                        setApiKey(val);
                         localStorage.setItem('prompt-enhancer-apikey', val);
                         // Also sync to chrome storage if in extension context
                         if (typeof (window as any).chrome !== 'undefined' && (window as any).chrome.storage) {

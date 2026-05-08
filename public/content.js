@@ -100,7 +100,7 @@ if (typeof window.geminiTtsInjected === 'undefined') {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: text }] }],
-            config: {
+            generationConfig: {
               responseModalities: ["AUDIO"],
               speechConfig: {
                 voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } }
